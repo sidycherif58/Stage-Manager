@@ -40,7 +40,8 @@ class WorkspaceRenderingTest extends TestCase
             ->assertSee('Stage Manager')
             ->assertSee('stage-manager-logo.png')
             ->assertSee('Déconnexion')
-            ->assertSeeInOrder(['Stage Manager', 'Administration', 'Bienvenue']);
+            ->assertSeeInOrder(['Stage Manager', 'Administration', 'Bienvenue'])
+            ->assertSee('Suivre la progression des stagiaires');
 
         $this->get(route('admin.students.index'))
             ->assertOk()

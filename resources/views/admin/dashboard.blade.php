@@ -34,6 +34,9 @@
         <a href="{{ route('reviews.index') }}" class="ml-4 brand-link font-semibold">
             Consulter les livrables
         </a>
+        <a href="{{ route('admin.enrollments.index') }}" class="ml-4 brand-link font-semibold">
+            Suivre la progression des stagiaires
+        </a>
         
     </div>
 </div>

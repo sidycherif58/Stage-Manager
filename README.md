@@ -87,6 +87,7 @@ Supprimez ou changez ces comptes avant toute mise en production.
 
 - L’administrateur crée un programme, ses modules et les tâches depuis la fiche du programme.
 - Le tableau de bord encadrant affiche ses stagiaires, leurs programmes, modules, tâches et progression calculée à partir des dernières versions validées des tâches attribuées.
+- L’administrateur suit la progression de chaque inscription depuis la liste « Inscriptions »; le calcul ne prend en compte que les tâches attribuées et leur dernière version validée.
 - L’affectation d’un encadrant à une inscription lui permet de créer et gérer les tâches des modules du programme concerné.
 - Les tâches créées dans un module sont communes aux stagiaires inscrits à ce programme; les soumissions et la progression restent propres à chaque inscription.
 - Chaque nouvelle tâche notifie les stagiaires ayant une inscription en cours au programme, avec un lien direct vers la tâche.

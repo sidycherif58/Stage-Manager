@@ -55,6 +55,7 @@
                 </div>
 
                 <div class="border-b border-brand-100 bg-brand-50/60 px-5 py-4">
+                    @if ($enrollment->assigned_tasks_count > 0)
                     <div class="mb-2 flex items-center justify-between gap-3 text-sm">
                         <p class="font-medium text-brand-900">
                             {{ $enrollment->validated_tasks_count }} / {{ $enrollment->assigned_tasks_count }} tâches validées
@@ -71,6 +72,9 @@
                     >
                         <div class="h-full rounded-full bg-rosebrand-500 transition-all" style="width: {{ $enrollment->progress_percentage }}%"></div>
                     </div>
+                    @else
+                        <p class="text-sm text-slate-500">Aucune tâche attribuée pour le moment.</p>
+                    @endif
                 </div>
 
                 <div class="space-y-4 p-5">

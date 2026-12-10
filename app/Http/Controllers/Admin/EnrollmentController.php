@@ -6,15 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\Program;
 use App\Models\User;
+use App\Support\EnrollmentProgressCalculator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class EnrollmentController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, EnrollmentProgressCalculator $progressCalculator)
     {
-        $enrollments = Enrollment::with(['student', 'program', 'supervisor'])
+        $enrollments = Enrollment::with(['student', 'program', 'supervisor', 'tasks', 'submissions'])
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->when($request->program, fn ($q, $p) => $q->where('program_id', $p))
             ->when($request->search, function ($q, $s) {
@@ -23,6 +24,10 @@ class EnrollmentController extends Controller
             ->latest()
             ->paginate(10)
             ->withQueryString();
+
+        foreach ($enrollments as $enrollment) {
+            $progressCalculator->annotate($enrollment);
+        }
 
         $programs = Program::orderBy('title')->get();
 
