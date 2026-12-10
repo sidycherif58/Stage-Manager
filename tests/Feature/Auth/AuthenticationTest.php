@@ -14,7 +14,10 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('stage-manager-logo.png')
+            ->assertSee('from-brand-900')
+            ->assertSee('to-rosebrand-600');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
@@ -27,7 +30,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('espace', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

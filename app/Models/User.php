@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -23,6 +24,10 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'phone',
+        'institution',
+        'study_level',
+        'status',
     ];
 
     /**
@@ -50,6 +55,15 @@ class User extends Authenticatable
     public function isAdmin() : bool 
     {
         return $this->role === 'admin';
+    }
+    public function enrollments(): HasMany
+    {
+    return $this->hasMany(Enrollment::class, 'student_id');
+    }
+
+public function supervisedEnrollments(): HasMany
+    {
+    return $this->hasMany(Enrollment::class, 'supervisor_id');
     }
     public function isEncadrant() : bool 
     {

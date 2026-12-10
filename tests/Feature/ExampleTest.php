@@ -14,6 +14,8 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('stage-manager-logo.png');
+        $this->assertFileExists(public_path('images/stage-manager-logo.png'));
     }
 }

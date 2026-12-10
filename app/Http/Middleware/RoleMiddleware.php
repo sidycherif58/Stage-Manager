@@ -14,11 +14,18 @@ class RoleMiddleware
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
-{
-    if (! $request->user() || ! in_array($request->user()->role, $roles)) {
+    {
+    $user = $request->user();
+
+    if (! $user || ! in_array($user->role, $roles)) {
         abort(403, 'Accès non autorisé.');
+    }
+
+    if ($user->status !== 'actif') {
+        abort(403, 'Compte suspendu.');
     }
 
     return $next($request);
 }
 }
+

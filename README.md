@@ -57,3 +57,50 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Comptes de démonstration locaux
+
+Après `php artisan db:seed`, ces comptes peuvent être utilisés uniquement en environnement local :
+
+- Administrateur : `admin@test.com`
+- Encadrant : `encadrant@test.com`
+- Stagiaire : `stagiaire@test.com`
+- Mot de passe commun : `password`
+
+Le catalogue local ajoute aussi ces sept stagiaires de démonstration, chacun inscrit à un programme différent (mot de passe commun : `password`) :
+
+- `Sidy@gmail.com` — Développement web
+- `Fatou@gmail.com` — Développement mobile
+- `Ibrahima@gmail.com` — Design graphique
+- `Aminata@gmail.com` — UI/UX Design
+- `Ousmane@gmail.com` — Marketing digital
+- `Mariama@gmail.com` — Informatique et réseaux
+- `Cheikh@gmail.com` — Intelligence artificielle
+
+Les comptes stagiaires et encadrants créés ou réinitialisés depuis l’administration utilisent aussi `password`. Demandez aux utilisateurs de le modifier après leur première connexion.
+
+Supprimez ou changez ces comptes avant toute mise en production.
+
+`php artisan db:seed` ajoute aussi les programmes de base au catalogue admin sans créer de doublons.
+
+## Parcours des tâches et livrables
+
+- L’administrateur crée un programme, ses modules et les tâches depuis la fiche du programme.
+- Le tableau de bord encadrant affiche ses stagiaires, leurs programmes, modules, tâches et progression calculée à partir des dernières versions validées des tâches attribuées.
+- L’affectation d’un encadrant à une inscription lui permet de créer et gérer les tâches des modules du programme concerné.
+- Les tâches créées dans un module sont communes aux stagiaires inscrits à ce programme; les soumissions et la progression restent propres à chaque inscription.
+- Chaque nouvelle tâche notifie les stagiaires ayant une inscription en cours au programme, avec un lien direct vers la tâche.
+- Le stagiaire consulte les consignes, commence une tâche, puis soumet un ou plusieurs fichiers, des liens et/ou un commentaire. Il peut suivre le statut, les retours, les notes et l’historique des versions.
+- L’encadrant consulte les livrables, télécharge les fichiers, ouvre les liens GitHub ou de déploiement, ajoute ses retours et notes, puis valide le livrable ou le refuse en demandant des corrections. Il peut saisir l’évaluation finale uniquement pour les inscriptions qui lui sont affectées.
+- Les tâches ou modules déjà commencés ou associés à des livrables ne peuvent pas être supprimés afin de préserver l’historique.
+- Depuis la liste des stagiaires, le lien « + Tâches » permet à l’administrateur de choisir les tâches attribuées à chaque inscription active. Les inscriptions existantes conservent leurs tâches actuelles après la migration; les tâches commencées ou soumises ne peuvent pas être retirées.
+
+## Déploiement Stage Manager
+
+1. Copier `.env.example` vers `.env` et renseigner `APP_URL`, MySQL, SMTP et `APP_KEY`.
+2. Utiliser `APP_ENV=production`, `APP_DEBUG=false` et `QUEUE_CONNECTION=database`.
+3. Exécuter `composer install --no-dev --optimize-autoloader`, `npm ci`, `npm run build` et `php artisan migrate --force`.
+4. Exécuter `php artisan config:cache`, `php artisan route:cache` et `php artisan view:cache`.
+5. Donner les droits d’écriture à `storage/` et `bootstrap/cache/`.
+6. Configurer un worker pour `php artisan queue:work --tries=3` afin d'envoyer les notifications e-mail de manière fiable. Les notifications dans l’application sont enregistrées immédiatement et restent visibles même si aucun worker n’est actif.
+7. Activer HTTPS, les sauvegardes MySQL et les sauvegardes de `storage/app/private/submissions`.

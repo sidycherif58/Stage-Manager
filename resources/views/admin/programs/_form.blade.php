@@ -1,4 +1,4 @@
-<div class="space-y-5 m-auto p-auto shadow-md rounded-md bg-gray-50 p-6">
+<div class="space-y-5 rounded-xl border border-brand-100 bg-brand-50/50 p-5">
 
     <div>
         <label for="title" class="block text-sm font-medium">Titre du programme</label>

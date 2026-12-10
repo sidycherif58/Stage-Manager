@@ -20,6 +20,11 @@ class ProgramController extends Controller
 
         return view('admin.programs.index', compact('programs'));
     }
+    public function show(Program $program)
+    {
+        $program->load('modules.tasks');
+        return view('admin.programs.show', compact('program'));
+    }
 
     public function create()
     {
@@ -56,11 +61,17 @@ class ProgramController extends Controller
 
     public function destroy(Program $program)
     {
-        $program->delete();
-
+    if ($program->enrollments()->exists()) {
         return redirect()->route('admin.programs.index')
-            ->with('success', 'Programme supprimé.');
+            ->with('error', 'Impossible de supprimer ce programme : des stagiaires y sont inscrits. Passe-le en « Archivé » à la place.');
     }
+
+    $program->delete();
+
+    return redirect()->route('admin.programs.index')
+        ->with('success', 'Programme supprimé.');
+    }
+    
     
 
     private function validated(Request $request): array

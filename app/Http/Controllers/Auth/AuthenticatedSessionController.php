@@ -26,9 +26,17 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        if ($request->user()->status !== 'actif') {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+        return back()->withErrors(['email' => "Ce compte est suspendu. Contacte l'administrateur."]);
+        }
+
         $request->session()->regenerate();
 
-        return redirect()->intended(route('create', absolute: false));
+        return redirect()->intended(route('espace', absolute: false));
     }
 
     /**

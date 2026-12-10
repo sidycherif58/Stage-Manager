@@ -44,6 +44,10 @@ class Program extends Model
         return $this->hasMany(ProgramModule::class)->orderBy('position');
     }
 
+    public function enrollments(): HasMany
+    {
+    return $this->hasMany(Enrollment::class);
+    }
     public function tasks(): HasManyThrough
     {
         return $this->hasManyThrough(Task::class, ProgramModule::class);
